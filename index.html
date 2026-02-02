@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conscientização: Bullying e Cyberbullying</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-card: #16213e;
+            --purple: #a855f7;
+            --purple-light: #c084fc;
+            --purple-glow: rgba(168, 85, 247, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --border: #2d3748;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            padding: 60px 80px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .content {
+            max-width: 1200px;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 20px;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: var(--purple);
+            border-radius: 10px;
+        }
+
+        h1 {
+            font-size: 4em;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .purple-text {
+            color: var(--purple);
+        }
+
+        h2 {
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            letter-spacing: -0.02em;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 40px 0 20px;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: var(--text-secondary);
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        .glow-circle {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--purple-glow) 0%, transparent 70%);
+            filter: blur(60px);
+            pointer-events: none;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--purple) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--purple);
+            transform: translateY(-4px);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h4 {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 1em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--purple) 0%, var(--purple-light) 100%);
+        }
+
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .stat-text {
+            font-size: 1em;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid var(--purple);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 30px 0;
+        }
+
+        .info-box p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .warning-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 30px 0;
+        }
+
+        .warning-box p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .success-box {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid #22c55e;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 30px 0;
+        }
+
+        .success-box p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        ul {
+            margin: 20px 0 20px 20px;
+        }
+
+        li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            font-weight: 300;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--purple);
+            font-weight: bold;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 40px;
+            right: 80px;
+            display: flex;
+            gap: 16px;
+            z-index: 1000;
+        }
+
+        button {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 14px 28px;
+            font-size: 0.95em;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        button:hover:not(:disabled) {
+            background: var(--purple);
+            border-color: var(--purple);
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 40px;
+            right: 80px;
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            font-weight: 500;
+            z-index: 1000;
+        }
+
+        .slide-counter .current {
+            color: var(--purple);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background: var(--purple);
+            transition: width 0.3s ease;
+            z-index: 1001;
+            box-shadow: 0 0 10px var(--purple-glow);
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 80vh;
+            position: relative;
+        }
+
+        .hero-icon {
+            font-size: 5em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            .card-grid,
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                right: 30px;
+                bottom: 30px;
+            }
+
+            .slide-counter {
+                right: 30px;
+                top: 30px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide.active .content > * {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                linear-gradient(var(--purple) 1px, transparent 1px),
+                linear-gradient(90deg, var(--purple) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="slide-counter">
+        <span class="current" id="currentSlide">01</span>
+        <span> / </span>
+        <span id="totalSlides">10</span>
+    </div>
+
+    <div class="slide-container">
+        <!-- Slide 1: Introdução -->
+        <div class="slide active">
+            <div class="glow-circle" style="top: -200px; right: -200px;"></div>
+            <div class="content">
+                <div class="hero">
+                    <div class="hero-icon">🛡️</div>
+                    <h1>Bullying & <span class="purple-text">Cyberbullying</span></h1>
+                    <p class="subtitle">Uma questão de saúde pública que afeta milhões de jovens no Brasil</p>
+                    <div class="info-box">
+                        <p>Esta apresentação traz dados reais de pesquisas nacionais e internacionais sobre o impacto devastador do bullying e cyberbullying na vida de crianças e adolescentes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: O que é Bullying -->
+        <div class="slide">
+            <div class="glow-circle" style="bottom: -200px; left: -200px;"></div>
+            <div class="content">
+                <h2>O que é <span class="purple-text">Bullying</span>?</h2>
+                <p>O bullying é uma forma de violência caracterizada por <strong>comportamentos agressivos intencionais e repetitivos</strong>, baseados em relações com desequilíbrio de poder. Foi conceituado pela primeira vez pelo professor Dan Olweus na Universidade de Bergen, Noruega, em 1978.</p>
+                
+                <h3>Tipos Principais</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>🥊 Físico</h4>
+                        <p>Agressões corporais, empurrões, socos, chutes, uso de armas</p>
+                    </div>
+                    <div class="card">
+                        <h4>💬 Verbal</h4>
+                        <p>Xingamentos, ameaças, insultos, apelidos depreciativos</p>
+                    </div>
+                    <div class="card">
+                        <h4>😔 Relacional</h4>
+                        <p>Exclusão social, fofocas, mentiras que danificam relacionamentos</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔇 Psicológico</h4>
+                        <p>Indiferença, isolamento, humilhação, intimidação constante</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Cyberbullying -->
+        <div class="slide">
+            <div class="glow-circle" style="top: 50%; right: -200px;"></div>
+            <div class="content">
+                <h2>O que é <span class="purple-text">Cyberbullying</span>?</h2>
+                <p>O cyberbullying é a versão digital do bullying tradicional, envolvendo assédio repetitivo através da internet, redes sociais, aplicativos de mensagem ou jogos online. Compartilha as mesmas características do bullying presencial, mas com <strong>alcance potencialmente ilimitado</strong>.</p>
+                
+                <h3>Características Perigosas</h3>
+                <ul>
+                    <li>Ocorre 24 horas por dia, 7 dias por semana - sem trégua</li>
+                    <li>Alcança a vítima mesmo em casa, invadindo seu espaço de segurança</li>
+                    <li>Pode ser compartilhado rapidamente com grande audiência</li>
+                    <li>Extremamente difícil de deletar permanentemente da internet</li>
+                    <li>Agressores podem agir de forma anônima, aumentando a crueldade</li>
+                    <li>Fotos, vídeos e mensagens podem viralizar em minutos</li>
+                </ul>
+
+                <div class="warning-box">
+                    <p><strong>⚠️ Atenção Legal:</strong> No Brasil, desde 2024, o cyberbullying é crime no Código Penal, com penas de 2 a 4 anos de reclusão, além de multa - punição mais grave que o bullying tradicional.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Dados Brasil -->
+        <div class="slide">
+            <div class="content">
+                <h2>A Situação no <span class="purple-text">Brasil</span></h2>
+                
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">145.300</div>
+                        <div class="stat-text">atas notariais solicitadas em 2024 para comprovar cyberbullying</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">13,2%</div>
+                        <div class="stat-text">dos jovens de 13 a 17 anos já sofreram cyberbullying</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">23%</div>
+                        <div class="stat-text">dos estudantes afirmam ter sido vítimas de bullying</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">2º</div>
+                        <div class="stat-text">Brasil no ranking mundial de cyberbullying</div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <p><strong>Explosão de casos:</strong> Mais de 2.300 denúncias de bullying em instituições de ensino foram registradas em 2024 pela Ouvidoria Nacional de Direitos Humanos - aumento de 67% em relação ao ano anterior.</p>
+                </div>
+
+                <div class="info-box">
+                    <p>Esses números representam apenas os casos denunciados. Especialistas estimam que a realidade seja muito maior, pois muitas vítimas sofrem em silêncio.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Perfil das Vítimas -->
+        <div class="slide">
+            <div class="glow-circle" style="bottom: -200px; right: -200px;"></div>
+            <div class="content">
+                <h2>Perfil das <span class="purple-text">Vítimas</span></h2>
+                
+                <h3>Grupos Mais Vulneráveis</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>👧 Gênero Feminino</h4>
+                        <p>16,2% das meninas são vítimas de cyberbullying</p>
+                    </div>
+                    <div class="card">
+                        <h4>🏫 Escola Pública</h4>
+                        <p>13,5% dos estudantes são afetados</p>
+                    </div>
+                    <div class="card">
+                        <h4>👶 Idade 13-15 anos</h4>
+                        <p>Maior prevalência entre adolescentes mais jovens</p>
+                    </div>
+                    <div class="card">
+                        <h4>🏳️‍🌈 Jovens LGBTQIA+</h4>
+                        <p>94% relatam sintomas de depressão após bullying</p>
+                    </div>
+                </div>
+
+                <h3>Fatores de Risco</h3>
+                <ul>
+                    <li>22,6% das vítimas sofrem agressão dos pais em casa</li>
+                    <li>18,1% não têm supervisão parental adequada</li>
+                    <li>18,6% sentem que ninguém se importa com eles</li>
+                    <li>26,1% não têm amigos próximos</li>
+                    <li>22,3% acham que a vida não vale a pena ser vivida</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 6: Saúde Mental -->
+        <div class="slide">
+            <div class="content">
+                <h2>Impactos na <span class="purple-text">Saúde Mental</span></h2>
+                
+                <div class="stat-box" style="margin-bottom: 40px;">
+                    <div class="stat-number">94%</div>
+                    <div class="stat-text">das vítimas de bullying LGBTQIA+ relataram sintomas de depressão</div>
+                </div>
+
+                <h3>Efeitos Psicológicos</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>😰 Ansiedade Severa</h4>
+                        <p>Crises de ansiedade, medo constante, ataques de pânico, insônia</p>
+                    </div>
+                    <div class="card">
+                        <h4>😢 Depressão</h4>
+                        <p>Tristeza profunda, desânimo, perda de interesse pela vida</p>
+                    </div>
+                    <div class="card">
+                        <h4>💭 Baixa Autoestima</h4>
+                        <p>Insegurança extrema, autocrítica destrutiva, falta de confiança</p>
+                    </div>
+                    <div class="card">
+                        <h4>⚡ TEPT</h4>
+                        <p>19,4% em risco e 6,2% com sintomas de estresse pós-traumático</p>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <p><strong>Extremamente grave:</strong> 24,1% das vítimas declararam sentir que "a vida não vale a pena" após as agressões. O bullying está diretamente associado a ideação suicida, tentativas de suicídio e automutilação.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Outros Impactos -->
+        <div class="slide">
+            <div class="glow-circle" style="top: -100px; left: -100px;"></div>
+            <div class="content">
+                <h2>Outros <span class="purple-text">Impactos</span></h2>
+                
+                <h3>No Desempenho Escolar</h3>
+                <ul>
+                    <li>Queda drástica nas notas e rendimento acadêmico</li>
+                    <li>Perda de interesse e motivação para estudar</li>
+                    <li>47% faltaram à escola ao menos 1 dia por insegurança</li>
+                    <li>60% entre pessoas trans já consideraram abandonar a escola</li>
+                    <li>Dificuldade de concentração devido ao medo constante</li>
+                </ul>
+
+                <h3>Na Saúde Física</h3>
+                <ul>
+                    <li>Distúrbios alimentares (anorexia, bulimia)</li>
+                    <li>Problemas graves de sono, insônia, pesadelos</li>
+                    <li>Dores de cabeça e estômago frequentes</li>
+                    <li>Aumento de comportamentos de risco: álcool, drogas, tabaco</li>
+                    <li>Problemas cardíacos devido ao estresse crônico</li>
+                </ul>
+
+                <h3>Nos Relacionamentos</h3>
+                <ul>
+                    <li>Dificuldade de confiar em outras pessoas</li>
+                    <li>Isolamento social completo</li>
+                    <li>Problemas que persistem na vida adulta</li>
+                    <li>Dificuldades em formar família e manter amizades</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 8: Legislação -->
+        <div class="slide">
+            <div class="content">
+                <h2>Marco <span class="purple-text">Legal</span></h2>
+                
+                <div class="info-box">
+                    <p><strong>Lei 14.811/2024</strong> - Criminalização do Bullying e Cyberbullying no Código Penal brasileiro</p>
+                </div>
+
+                <h3>O que mudou</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>⚠️ Bullying</h4>
+                        <p>Crime no Código Penal com aplicação de multa</p>
+                    </div>
+                    <div class="card">
+                        <h4>🚨 Cyberbullying</h4>
+                        <p>Crime mais grave: 2 a 4 anos de reclusão + multa</p>
+                    </div>
+                </div>
+
+                <h3>Obrigações das Escolas</h3>
+                <ul>
+                    <li>Capacitação de professores e equipes pedagógicas</li>
+                    <li>Implementação de medidas de prevenção e combate</li>
+                    <li>Assistência psicológica, social e jurídica às vítimas</li>
+                    <li>77,9% das escolas relatam ter ações sobre bullying</li>
+                </ul>
+
+                <div class="warning-box">
+                    <p>Em 2024, 283 processos de bullying e cyberbullying ingressaram na Justiça. A lei está sendo aplicada.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Como Combater -->
+        <div class="slide">
+            <div class="glow-circle" style="bottom: 0; right: 0;"></div>
+            <div class="content">
+                <h2>Como <span class="purple-text">Combater</span></h2>
+                
+                <h3>Para Pais e Responsáveis</h3>
+                <ul>
+                    <li>Manter diálogo aberto e sem julgamentos com os filhos</li>
+                    <li>Observar mudanças de comportamento</li>
+                    <li>Supervisionar atividades online</li>
+                    <li>Oferecer apoio emocional constante</li>
+                    <li>Buscar ajuda profissional quando necessário</li>
+                </ul>
+
+                <h3>Para Escolas</h3>
+                <ul>
+                    <li>Implementar programas de conscientização contínuos</li>
+                    <li>Capacitar educadores para identificar casos</li>
+                    <li>Criar canais seguros de denúncia anônima</li>
+                    <li>Agir rapidamente diante de relatos</li>
+                    <li>Fortalecer vínculos com a rede de proteção</li>
+                </ul>
+
+                <h3>Para Estudantes</h3>
+                <ul>
+                    <li>Não silenciar - denunciar sempre</li>
+                    <li>Apoiar colegas que estão sendo vitimizados</li>
+                    <li>Nunca compartilhar conteúdos ofensivos</li>
+                    <li>Buscar ajuda de adultos de confiança</li>
+                </ul>
+
+                <div class="success-box">
+                    <p><strong>📞 Disque 100:</strong> Ouvidoria Nacional de Direitos Humanos - funciona 24h para denúncias</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Conclusão -->
+        <div class="slide">
+            <div class="glow-circle" style="top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+            <div class="content">
+                <div class="hero">
+                    <div class="hero-icon">✊</div>
+                    <h1>Juntos Contra o <span class="purple-text">Bullying</span></h1>
+                    <p class="subtitle">Cada um de nós tem o poder de fazer a diferença</p>
+                    
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>💬 Diálogo</h4>
+                            <p>A chave para prevenir e combater</p>
+                        </div>
+                        <div class="card">
+                            <h4>👁️ Observe</h4>
+                            <p>Identifique e aja rapidamente</p>
+                        </div>
+                        <div class="card">
+                            <h4>🤝 Empatia</h4>
+                            <p>Respeito é fundamental</p>
+                        </div>
+                        <div class="card">
+                            <h4>📞 Denuncie</h4>
+                            <p>Disque 100 - 24 horas</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box" style="margin-top: 40px;">
+                        <p style="text-align: center; font-size: 1.2em;"><strong>"O bullying não é brincadeira. É violência que destrói vidas. Não seja omisso. Seja parte da solução."</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Próximo →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progressBar');
+
+        document.getElementById('totalSlides').textContent = String(totalSlides).padStart(2, '0');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+            });
+
+            slides[currentSlide].classList.add('active');
+
+            document.getElementById('currentSlide').textContent = String(currentSlide + 1).padStart(2, '0');
+
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            const newSlide = currentSlide + direction;
+            if (newSlide >= 0 && newSlide < totalSlides) {
+                currentSlide = newSlide;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 50) changeSlide(1);
+            if (touchEndX > touchStartX + 50) changeSlide(-1);
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>
